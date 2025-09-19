@@ -1,0 +1,150 @@
+//John Rosario Castro
+import java.util.ArrayList;
+
+class Automobile {
+    private String model;
+    private int year;
+    private String brand;
+    
+    Automobile () {
+        model = "noname";
+        year = -1;
+        brand = "nobrand";
+    }
+    
+    Automobile (String newModel, int newYear, String newBrand) {
+        this.model = newModel;
+        this.year = newYear;
+        this.brand = newBrand;
+    }
+    
+    //setters
+    
+    public void setModel(String newModel) {
+        model = newModel;
+    }
+    public void setYear(int newYear) {
+        year = newYear;
+    }
+    public void setBrand(String newBrand) {
+        brand = newBrand;
+    }
+
+    //getters
+    public String getModel() {
+        return model;
+    }
+    
+    public int getYear() {
+        return year;
+    }
+    
+    public String getBrand() {
+        return brand;
+    }
+    //METHODS
+    public void start() {
+        System.out.println(model + " Car is starting...");
+    }
+    
+    public void accelerate() {
+        System.out.println(model + " is accelerating...");
+    }
+    
+    public void stop() {
+        System.out.println(model + " has stopped...");
+    }
+    
+    public void reverse() {
+        System.out.println(model + " is reversing...");
+    }
+    
+    public void honk() {
+        System.out.println(model + " is HONKING...");
+    }
+    
+    
+    @Override
+    public String toString() {
+        String s = "|Model: " + model + "|Year: " + year + "|Brand: " + brand + "|";
+        return s;
+    }
+    
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Automobile)) return false;
+        Automobile x = (Automobile) obj;
+        return this.year == x.year &&
+               this.model.equals(x.model) &&
+               this.brand.equals(x.brand);
+    }
+    
+    
+    public int compareTo(Automobile other) {
+        int modelCompare = this.model.compareTo(other.model);
+        if (modelCompare !=0) {
+            return modelCompare;
+        }
+        
+        int yearCompare = Integer.compare(this.year, other.year);
+        if (yearCompare !=0) {
+            return yearCompare;
+        }
+        
+        return this.brand.compareTo(other.brand);
+    }
+} 
+
+class SportsCar extends Automobile {
+    SportsCar(String model, int year, String brand) {
+        super(model, year, brand);
+    }
+    
+    @Override
+    public void accelerate() {
+        System.out.println(getModel() + " zooms forward at lightning speed!");
+    }
+}
+
+class JunkCar extends Automobile {
+    JunkCar(String model, int year, String brand) {
+        super(model, year, brand);
+    }
+
+    @Override
+    public void start() {
+        System.out.println(getModel() + " struggles to start... *clunk clunk*");
+    }
+}
+
+class Car extends Automobile {
+    Car(String model, int year, String brand) {
+        super(model, year, brand);
+    }
+    
+    @Override
+    public void honk() {
+        System.out.println(getModel() + " goes Beep Beep!");
+    }
+}
+
+public class Main {
+	public static void main(String[] args) {
+
+		SportsCar sc = new SportsCar("GT3", 2025 , "Porche");
+		JunkCar jc = new JunkCar("Civic", 1980, "Honda");
+		Car C = new Car("Toyota", 2011, "Camry");
+		
+		Automobile[] autos = {sc, C, jc};
+		
+		for (Automobile a : autos) {
+		    System.out.println(a);
+		    a.start();
+		    a.accelerate();
+		    a.honk();
+		    a.reverse();
+		    a.stop();
+		    System.out.println();
+		} 
+	}
+}
